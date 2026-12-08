@@ -1,0 +1,95 @@
+{
+  "model_name": "Bengaluru Mobility Random Forest Ensemble",
+  "model_version": "v1.0.0",
+  "model_type": "RandomForestClassifier & Regressor Pipeline",
+  "validation_strategy": "Chronological (Time-Aware) Train-Test Split (80/20)",
+  "train_sample_size": 13824,
+  "test_sample_size": 3456,
+  "train_date_range": "2026-08-01 to 2026-09-18",
+  "test_date_range": "2026-09-18 to 2026-09-29",
+  "classification_metrics": {
+    "accuracy": 0.9005,
+    "precision_weighted": 0.901,
+    "recall_weighted": 0.9005,
+    "f1_score_weighted": 0.9002
+  },
+  "regression_metrics": {
+    "speed_prediction": {
+      "mae_kmh": 1.59,
+      "rmse_kmh": 2.07,
+      "r2_score": 0.9793
+    },
+    "delay_prediction": {
+      "mae_minutes": 0.52,
+      "rmse_minutes": 1.28,
+      "r2_score": 0.9372
+    }
+  },
+  "baseline_comparison": {
+    "dummy_baseline_accuracy": 0.5952,
+    "dummy_baseline_f1": 0.4442,
+    "logistic_regression_accuracy": 0.8322,
+    "logistic_regression_f1": 0.8273,
+    "random_forest_accuracy": 0.9005,
+    "random_forest_f1": 0.9002,
+    "accuracy_lift_over_dummy_pct": 51.3,
+    "accuracy_lift_over_linear_pct": 8.2
+  },
+  "feature_importances": [
+    {
+      "feature": "Hour of Day & Peak Period",
+      "importance_pct": 36.69
+    },
+    {
+      "feature": "Weather & Rainfall Conditions",
+      "importance_pct": 34.88
+    },
+    {
+      "feature": "Day of Week / Weekend Cycle",
+      "importance_pct": 17.5
+    },
+    {
+      "feature": "Road Segment / Corridor Topology",
+      "importance_pct": 7.49
+    },
+    {
+      "feature": "free_flow_speed_kmh",
+      "importance_pct": 3.44
+    }
+  ],
+  "confusion_matrix": {
+    "classes": [
+      "HIGH",
+      "LOW",
+      "MODERATE",
+      "SEVERE"
+    ],
+    "matrix": [
+      [
+        599,
+        10,
+        36,
+        20
+      ],
+      [
+        0,
+        1967,
+        90,
+        0
+      ],
+      [
+        64,
+        72,
+        377,
+        0
+      ],
+      [
+        51,
+        0,
+        1,
+        169
+      ]
+    ]
+  },
+  "trained_at": "2026-10-18 07:55:22Z"
+}
